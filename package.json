@@ -1,45 +1,59 @@
 {
-  "name": "probability-distributions",
-  "version": "0.9.1",
-  "description": "Generate random variables from a variety of probability distributions. Includes tools to shuffle an array or sample from it.",
-  "main": "index.js",
+  "name": "@dao/probability-distributions",
+  "version": "1.0.0",
+  "description": "Type-safe probability distributions for TypeScript. Generate random variates from normal, gamma, beta, Poisson, and more using R-style function naming.",
+  "type": "module",
+  "module": "src/mod.ts",
+  "exports": {
+    ".": "./src/mod.ts",
+    "./continuous": "./src/continuous/mod.ts",
+    "./discrete": "./src/discrete/mod.ts",
+    "./utils": "./src/utils/mod.ts"
+  },
   "scripts": {
-    "test": "mocha"
+    "test": "bun test",
+    "fullcheck": "biome check . --reporter summary && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "bun x ultracite fix"
   },
   "keywords": [
-    "statistical distributions",
+    "probability distributions",
+    "statistics",
+    "random",
     "normal distribution",
     "gamma distribution",
     "beta distribution",
-    "Laplace distribution",
-    "Poisson distribution",
-    "Chi-squared distribution",
-    "probability",
-    "probability distributions",
-    "random",
-    "random numbers",
-    "random variates",
-    "random variables",
-    "Random words",
-    "random number generator",
-    "Rstats",
-    "Rlang",
-    "R-stats",
+    "poisson distribution",
+    "binomial distribution",
+    "exponential distribution",
+    "chi-squared",
     "prng",
-    "Uniform distribution",
-    "Sampling"
+    "sampling",
+    "typescript",
+    "jsr"
   ],
-  "author": "Matt Asher",
+  "author": "Aaron AbuUsama",
   "license": "MIT",
-  "dependencies": {
-    "crypto": "0.0.3"
-  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Mattasher/probability-distributions"
+    "url": "https://github.com/AaronAbuUsama/probability-distributions"
   },
   "devDependencies": {
-    "chai": "^3.3.0",
-    "mocha": "^2.3.3"
+    "@biomejs/biome": "2.3.8",
+    "@types/bun": "^1.3.3",
+    "fast-check": "^4.3.0",
+    "lefthook": "^2.0.5",
+    "lint-staged": "^16.2.7",
+    "typescript": "^5.8.3",
+    "ultracite": "6.3.8"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
+      "bun x ultracite fix"
+    ]
   }
 }

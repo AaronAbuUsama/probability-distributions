@@ -1,0 +1,15 @@
+{
+  "$schema": "https://jsr.io/schema/config-file.v1.json",
+  "name": "@dao/probability-distributions",
+  "version": "1.0.0",
+  "description": "Type-safe probability distributions for TypeScript. Generate random variates from normal, gamma, beta, Poisson, and more using R-style function naming.",
+  "exports": {
+    ".": "./src/mod.ts",
+    "./continuous": "./src/continuous/mod.ts",
+    "./discrete": "./src/discrete/mod.ts",
+    "./utils": "./src/utils/mod.ts"
+  },
+  "publish": {
+    "include": ["src/**/*.ts", "README.md", "LICENSE.txt"]
+  }
+}

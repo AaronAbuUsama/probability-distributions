@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/core"],
+  "files": {
+    "includes": ["src/**/*.ts"],
+    "experimentalScannerIgnores": ["index.js", "test/", "node_modules/"]
+  },
+  "linter": {
+    "rules": {
+      "performance": {
+        "noBarrelFile": "off",
+        "noNamespaceImport": "off",
+        "useTopLevelRegex": "off"
+      },
+      "style": {
+        "noParameterProperties": "off",
+        "noParameterAssign": "off",
+        "useConsistentMemberAccessibility": "off"
+      },
+      "nursery": {
+        "noIncrementDecrement": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "off"
+      },
+      "suspicious": {
+        "noShadowRestrictedNames": "off"
+      }
+    }
+  }
+}
